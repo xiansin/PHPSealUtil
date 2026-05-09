@@ -1,0 +1,27 @@
+{
+    "name": "xiansin/php-seal-util",
+    "keywords": [
+        "php seal util",
+        "印章",
+        "印章工具类",
+        "PHP印章工具类"
+    ],
+    "homepage": "",
+    "license": "MIT",
+    "autoload": {
+        "psr-4": {
+            "Xiansin\\SealUtil\\": "src/"
+        }
+    },
+    "authors": [
+        {
+            "name": "ZhouJianJia",
+            "email": "xiansin007@foxmail.com"
+        }
+    ],
+    "require": {
+        "php": ">=8.2",
+        "ext-gd": "*",
+        "ext-mbstring": "*"
+    }
+}
