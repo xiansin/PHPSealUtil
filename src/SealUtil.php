@@ -11,7 +11,7 @@ class SealUtil
     }
 
 
-    public static function buildSeal(SealConfiguration $conf)
+    public static function buildSeal(SealConfiguration $conf): \GdImage
     {
         $size = $conf->imageSize;
         $img = self::createCanvas($size);
@@ -150,6 +150,9 @@ class SealUtil
         ?SealFont $font
     ): void
     {
+         if ($font === null) {
+            return;
+        }
         $fontPath = $font->getFontPath();
         $fontText = $font->fontText;
         $fontSize = $font->fontSize;
@@ -187,13 +190,8 @@ class SealUtil
     private static function drawCircle(\GdImage $img, int $color, SealCircle $circle, int $centerX, int $centerY): void
     {
         $lineSize = $circle->lineSize ?? 3;
-//        imagesetthickness($img, $lineSize);
-//        imagearc($img, $centerX, $centerY, $circle->width, $circle->height, 0, 360, $color);
-        for ($i = 0; $i < $lineSize; $i++) {
-            imagearc($img, $centerX, $centerY, $circle->width - $i, $circle->height - $i, 0, 360, $color);
-        }
-
-
+        imagesetthickness($img, $lineSize);
+        imagearc($img, $centerX, $centerY, $circle->width, $circle->height, 0, 360, $color);
     }
 
     private static function storeBytes(string $data, string $fullPath): string
@@ -227,12 +225,16 @@ class SealUtil
         return $data;
     }
 
-    public static function createColor(\GdImage $image, $color = 0xFF0000): false|int
+    public static function createColor(\GdImage $image, $color = 0xFF0000): int
     {
         $r = ($color >> 16) & 0xFF;
         $g = ($color >> 8) & 0xFF;
         $b = $color & 0xFF;
-        return imagecolorallocate($image, $r, $g, $b);
+
+        if(!$color = imagecolorallocate($image, $r, $g, $b)){
+            throw new \RuntimeException('Failed to allocate color');
+        }
+        return $color;
     }
 
 

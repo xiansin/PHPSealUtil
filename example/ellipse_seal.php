@@ -54,7 +54,7 @@ try {
         ->setViceFont($viceFont)
         ->setTitleFont($titleFont)
         ->setCenterFont($centerFont)
-        ->setBorderCircle(new SealCircle(15, 400, 270))
+        ->setBorderCircle(new SealCircle(10, 400, 270))
 //        ->setBorderInnerCircle(new SealCircle(2 , 400, 400))
 //        ->setInnerCircle(new SealCircle(2 , 300, 300))
         ;
